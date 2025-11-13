@@ -1,0 +1,797 @@
+<!-- SPLASH -->
+<div id="splash" style="
+  position:fixed; inset:0;
+  background:radial-gradient(circle at center, #000810, #000);
+  color:#00ffff;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  z-index:9999; text-align:center; animation:fadeOut 1s ease forwards 6s;">
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const audio = document.getElementById("splashAudio");
+        // Intento para saltar bloqueo
+        audio.muted = true;
+        audio.play().then(() => {
+            setTimeout(() => {
+                audio.muted = false; // Habilitar sonido real
+            }, 300);
+            }).catch(err => {
+                console.warn("Autoplay bloqueado", err);
+            });
+        });
+  </script>
+  
+  <div style="display:flex; justify-content:space-between; width:90%; position:absolute; top:50%; transform:translateY(-50%); pointer-events:none;">
+    <div class="baliza left" style="width:50px;height:50px;border-radius:50%;background:red;animation:flashRed 1.5s infinite;"></div>
+    <div class="baliza right" style="width:50px;height:50px;border-radius:50%;background:red;animation:flashRed 1.5s infinite .75s;"></div>
+  </div>
+
+  <h1 style="font-size:60px; letter-spacing:4px;">SITRAR</h1>
+  <img src="EFC_2025.png" width="130" style="filter:drop-shadow(0 0 10px #00ffff); margin:20px 0;">
+  <h2>Sistema de Tráfico Radial<br>para Reportes de Emergencia Nacional</h2>
+
+  <small>Desarrollado por <strong>David Hernández Jiménez</strong><br>Código 404 Ciberseguridad</small>
+
+  <audio id="splashAudio" autoplay playsinline>
+    <source src="Beep.mp3" type="audio/mp3">
+  </audio>
+</div>
+
+<style>
+@keyframes flashRed{
+  0%,100%{opacity:1;box-shadow:0 0 25px 15px red;}
+  50%{opacity:.2;box-shadow:none;}
+}
+@keyframes fadeOut{ to{ opacity:0; visibility:hidden; } }
+</style>
+<!-- LOGIN -->
+<div id="login" style="
+position: fixed; inset: 0;
+background: #000c;
+display: none;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+z-index: 9000;
+color: #00ffff;
+text-align: center;
+animation: fadeIn 1s ease;">
+<h2 style="margin-bottom: 20px;">🔐 Acceso al Sistema SITRAR</h2>
+
+<input id="user" type="text" placeholder="Usuario"
+style="padding: 12px; width: 260px; margin: 10px; border-radius: 8px; border: none;">
+
+<input id="pass" type="password" placeholder="Contraseña"
+style="padding: 12px; width: 260px; margin: 10px; border-radius: 8px; border: none;">
+
+<button onclick="ValidarLogin()"
+style="padding: 12px 20px; background: #00ffff; color: #000; border: none;
+border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px;">
+Ingresar
+</button>
+
+<style>
+    @keyframes fadeIn{ from{opacity: 0;} to{opacity: 1;} }
+</style>
+</div>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>SITRAR • Red Ciudadana Emergencias Fénix Chile</title>
+  <link rel="icon" href="img/EFC_2025.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+</script>
+</body>
+</div>
+  <style>
+    :root{
+      --bg:#0f172a; --panel:#111827; --muted:#1f2937; --text:#e5e7eb; --sub:#9ca3af;
+      --accent:#22d3ee; --good:#10b981; --warn:#f59e0b; --bad:#ef4444; --chip:#334155; --border:#374151;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+      background:linear-gradient(180deg,#0b1224 0%, #0f172a 70%); color:var(--text);
+    }
+    header{
+      padding:18px 20px; border-bottom:1px solid var(--border);
+      background:rgba(15,23,42,.6); backdrop-filter: blur(6px); position:sticky; top:0; z-index:10;
+    }
+    .title{display:flex;align-items:center;gap:12px;font-weight:700}
+    .title .badge{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);color:#cbd5e1}
+
+    .container{max-width:1200px;margin:24px auto;padding:0 24px 60px}
+    .card{
+      background:linear-gradient(180deg, #0b1224 0%, #0b132a 100%);
+      border:1px solid var(--border); border-radius:16px; padding:16px; box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      width:100%;
+    }
+
+    /* Layout de filas para escritorio */
+    .row{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:16px}
+    .row > div{flex:1 1 45%; min-width:380px}
+    .row.equal > div{flex:1 1 48%}
+
+    label{font-size:12px;color:var(--sub);margin-bottom:6px;display:block}
+    input, select, textarea{
+      width:100%; padding:10px 12px;border-radius:12px;border:1px solid var(--border);
+      background:#0a1222; color:var(--text); outline:none; font-size:14px;
+    }
+    textarea{min-height:160px;resize:vertical; line-height:1.55}
+
+    .checkbox-group{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+    .checkbox-group label{
+      display:flex;align-items:center;gap:6px; background:var(--chip); border:1px solid var(--border);
+      padding:6px 10px;border-radius:8px; cursor:pointer; user-select:none;
+    }
+    .checkbox-group input{accent-color:var(--accent); transform:scale(1.05)}
+
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    button{
+      border:1px solid var(--border); background:var(--muted); color:var(--text);
+      padding:10px 14px;border-radius:12px; cursor:pointer; font-weight:700
+    }
+    button.primary{background:var(--accent); color:#00161b; border-color:transparent}
+    button.bad{background:var(--bad); color:#1b0202; border-color:transparent}
+    button.good{background:var(--good); color:#061f13;border-color:transparent}
+    button.warn{background:var(--warn); color:#221300;border-color:transparent}
+
+    .preview{
+      background:#0a1220;border:1px dashed var(--border); border-radius:14px; padding:16px;
+      font-size:16px; line-height:1.5; white-space:normal; word-break:break-word;
+    }
+
+    /* Balizas */
+    @keyframes balizaRoja {0%,100%{opacity:1;box-shadow:0 0 15px 5px #ef4444;background:#ef4444}50%{opacity:.3;box-shadow:none;background:#7f1d1d}}
+    @keyframes balizaVerde{0%,100%{opacity:1;box-shadow:0 0 15px 5px #22c55e;background:#22c55e}50%{opacity:.3;box-shadow:none;background:#14532d}}
+    @keyframes balizaAzul {0%,100%{opacity:1;box-shadow:0 0 15px 5px #2563eb;background:#2563eb}50%{opacity:.3;box-shadow:none;background:#0e1830}}
+    .balizas{display:flex;gap:8px;margin-top:6px}
+    .baliza{width:20px;height:20px;border-radius:50%}
+    .baliza.roja{animation:balizaRoja 4s infinite}
+    .baliza.verde{animation:balizaVerde 3s infinite}
+    .baliza.azul{animation:balizaAzul 2s infinite}
+
+    /* Mapa */
+    #map{height:230px;width:100%;border-radius:12px;border:1px solid var(--border);display:none;margin-top:12px}
+
+    /* Botones sociales (colores originales) */
+    #btnFacebook{background:#1877f2;color:#fff}
+    #btnWhatsApp{background:#25d366;color:#fff}
+  </style>
+
+  <!-- html2canvas para miniatura (lo dejamos activo por si lo ocupas) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+</script>
+
+<body>
+
+<header>
+  <div class="title" style="display:flex;align-items:center;gap:12px;justify-content:flex-start;">
+    <div>
+      <div style="font-size:18px;font-weight:700;">SITRAR • Sistema de Tráfico Radial para Reportes de Emergencia</div>
+      <span class="badge">Red Ciudadana Emergencias Fénix Chile</span>
+    </div>
+    <img src="EFC 2025.jpg" alt="Red Ciudadana Emergencias Fénix Chile" style="height:80px;width:auto;border-radius:10px;margin-left:80px;">
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;">
+    <div class="balizas"><div class="baliza roja"></div><div class="baliza verde"></div><div class="baliza azul"></div></div>
+    <h5 style="margin:0;font-weight:500">Nivel Nacional</h5>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <form id="form">
+
+      <!-- 1) Tipo de emergencia + Otros -->
+      <div class="row">
+        <div>
+          <label for="incidentType">Tipo de emergencia</label>
+          <select id="incidentType" name="incidentType" required>
+            <option value="" disabled selected>Seleccione Emergencia</option>
+            <option>Accidente Automovilístico</option>
+            <option>Advertencia Metereológica</option>
+            <option>Aluvión</option>
+            <option>Asalto</option>
+            <option>Atropello</option>
+            <option>Alerta Sanitaria</option>
+            <option>Alud</option>
+            <option>Avalancha</option>
+            <option>Crimen</option>
+            <option>Corte de Agua</option>
+            <option>Corte de Luz</option>
+            <option>Emergencia Animal</option>
+            <option>Erupción Volcánica</option>
+            <option>Fuego en Estructura</option>
+            <option>Fuego en Pastizal</option>
+            <option>Fuego en Vehículo</option>
+            <option>Incendio Declarado</option>
+            <option>Incendio Forestal</option>
+            <option>Inundación</option>
+            <option>Manifestaciones</option>
+            <option>Ola de Calor</option>
+            <option>Ola de Frío</option>
+            <option>Persona Atrapada</option>
+            <option>Persona Extraviada</option>
+            <option>Persona Desaparecida (+ de 24 horas)</option>
+            <option>Persecución Policial</option>
+            <option>Robo</option>
+            <option>Secuestro</option>
+            <option>Sismo Fuerte</option>
+            <option>Tormenta</option>
+            <option>Tornado</option>
+            <option>Tsunami</option>
+            <option>Otros</option>
+          </select>
+        </div>
+        <div id="otrosCampo" style="display:none;">
+          <label>Especifique</label>
+          <input type="text" id="OtroTexto" placeholder="Describa la emergencia" />
+        </div>
+      </div>
+
+      <!-- 2) Dirección -->
+      <div class="row">
+        <div style="flex:1 1 100%;min-width:100%">
+          <label>Ubicación / Dirección</label>
+          <input id="ubicacion" placeholder="Av. Principal con Calle 5, Sector Centro" />
+        </div>
+      </div>
+
+      <!-- 3) Región + Comuna -->
+      <div class="row equal">
+        <div>
+          <label>Región</label>
+          <select id="region"><option value="">Seleccionar Región</option></select>
+        </div>
+        <div>
+          <label>Comuna</label>
+          <select id="comuna" disabled><option value="">Selecciona una Región primero</option></select>
+        </div>
+      </div>
+
+      <!-- 4) Acuden -->
+      <div class="row">
+        <div style="flex:1 1 100%;min-width:100%">
+          <label>Acuden a la Emergencia</label>
+          <div id="acudeEmergencia" class="checkbox-group">
+            <label><input type="checkbox" value="Bomberos">Bomberos</label>
+            <label><input type="checkbox" value="CONAF">CONAF</label>
+            <label><input type="checkbox" value="Carabineros">Carabineros</label>
+            <label><input type="checkbox" value="SAMU">SAMU</label>
+            <label><input type="checkbox" value="SAPU">SAPU</label>
+            <label><input type="checkbox" value="PDI">PDI</label>
+            <label><input type="checkbox" value="Frontel">Frontel</label>
+            <label><input type="checkbox" value="Aguas">Aguas</label>
+            <label><input type="checkbox" value="GERSA">GERSA</label>
+            <label><input type="checkbox" value="SAR">SAR</label>
+            <label><input type="checkbox" value="Municipal">Municipal</label>
+            <label><input type="checkbox" value="Emergencias Marítimas">Armada</label>
+            <label><input type="checkbox" value="Ejercito">Ejercito</label>
+            <label><input type="checkbox" value="FACH">FACH</label>
+            <label><input type="checkbox" value="SENAPRED">SENAPRED</label>
+            <label><input type="checkbox" value="GOPE">GOPE</label>
+            <label><input type="checkbox" value="SIAT">SIAT</label>
+            <label><input type="checkbox" value="Socorro Andino">Socorro Andino</label>
+            <label><input type="checkbox" value="Defensa Civil">Defensa Civil</label>
+            <label><input type="checkbox" value="Cruz Roja">Cruz Roja</label>
+                        
+          </div>
+        </div>
+      </div>
+
+      <!-- 5) Hora + Estado -->
+      <div class="row equal">
+        <div>
+          <label>Hora</label>
+          <input id="horaTxt" placeholder="hace pocos minutos / 12:34 / 19:00 aprox." />
+        </div>
+        <div>
+          <label>Estado actual</label>
+          <select id="estado">
+            <option value="en desarrollo">En desarrollo</option>
+            <option value="en atención">En atención</option>
+            <option value="controlado">Controlado</option>
+            <option value="contenida">Contenida</option>
+            <option value="cerrada">Cerrada</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 6) Nivel + Fuente (checks) -->
+      <div class="row equal">
+        <div>
+          <label>Nivel / Severidad</label>
+          <select id="nivel">
+            <option value="leve">Leve</option>
+            <option value="moderado">Moderado</option>
+            <option value="grave">Grave</option>
+            <option value="crítico">Crítico</option>
+          </select>
+        </div>
+        <div>
+          <label>Fuente</label>
+          <div id="fuenteChecks" class="checkbox-group">
+            <label><input type="checkbox" value="Tráfico Radial">Tráfico Radial</label>
+            <label><input type="checkbox" value="WhatsApp EFC">WhatsApp EFC</label>
+            <label><input type="checkbox" value="Reportes Ciudadanos">Reportes Ciudadanos</label>
+            <label><input type="checkbox" value="Alianza Informativa">Alianza Informativa</label>
+            <label><input type="checkbox" value="Zello">Zello</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7) Detalle (ancho completo) -->
+      <div class="row">
+        <div style="flex:1 1 100%;min-width:100%">
+          <label>Detalle breve</label>
+          <textarea id="detalle" placeholder="Ej.: impacto frontal, tránsito detenido, columnas de humo visibles..."></textarea>
+        </div>
+      </div>
+
+      <!-- 8) Alerta + Impacto -->
+      <div class="row equal">
+        <div>
+          <label>Alerta</label>
+          <select id="alerta">
+            <option value="Informativa">Informativa</option>
+            <option value="Preventiva">Preventiva</option>
+            <option value="Verde">Verde</option>
+            <option value="Amarilla">Amarilla</option>
+            <option value="Naranja">Naranja</option>
+            <option value="Roja">Roja</option>
+            <option value="Sanitaria">Sanitaria</option>
+            <option value="por Endemia">Por Endemia</option>
+            <option value="por Epidemia">Por Epidemia</option>
+            <option value="por Pandemia">Por Pandemia</option>
+            <option value="Estado de Excepcion">Estado de Excepción</option>
+            <option value="Estado de Sitio">Estado de Sitio</option>
+          </select>
+        </div>
+        <div>
+          <label>Impacto</label>
+          <select id="impacto">
+            <option>Emergencia Local</option>
+            <option>Emergencia Comunal</option>
+            <option>Emergencia Regional</option>
+            <option>Emergencia Nacional</option>
+            <option>Emergencia Latam</option>
+            <option>Emergencia Global</option>
+            <option>No Procede</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 9) Hashtags + Etiquetas -->
+      <div class="row equal">
+        <div>
+          <label>Hashtags (separar por espacios)</label>
+          <input id="hashtags" placeholder="#RedCiudadanaEmergenciasFenixChile" />
+        </div>
+        <div>
+          <label>Etiquetas/cc (opcional)</label>
+          <input id="etiquetas" placeholder="@municipios @emergencias @transito" />
+        </div>
+      </div>
+
+      <!-- 10) Botones -->
+      <div class="actions" style="justify-content:flex-start">
+        <button type="button" id="btnBorrar" class="bad">♻️ Borrar Reporte</button>
+        <button type="button" id="btnGenerar" class="primary">⚡ Generar Reporte</button>
+        <button type="button" id="btnCaptura" class="good">📸 Miniatura</button>
+      </div>
+      
+      <!-- Vista previa + Mapa -->
+      <div id="preview" class="preview" style="margin-top:14px;">Escribe datos y pulsa “Generar Reporte”.</div>
+      <div id="map"></div>
+    </form>
+
+    <!-- Social / llamadas (no tocar) -->
+    <div class="divider" style="height:1px;background:var(--border);margin:16px 0"></div>
+    <div class="actions" id="emergencyCalls" style="margin-top:10px;flex-wrap:wrap;">
+      <button class="warn" id="btnFacebook">📘 Facebook</button>
+      <button class="warn" id="btnWhatsApp">💬 WhatsApp</button>
+    </div>
+    
+    <!-- Titulo para los botones de telefono -->
+    <h3 style="margin-top: 25px; margin-bottom: 10px; color: #fff; text-align: center;">
+    📞 Botones para llamar por Telefono
+    </h3>
+    <div class="actions" style="margin-top:10px;flex-wrap:wrap;">
+      <button class="call-btn conaf" onclick="callService('130')" style="background: #087508;color: #fff">Conaf</button>
+      <button class="call-btn samu" onclick="callService('131')" style="background:#edc306;color:#111;">SAMU</button> 
+      <button class="call-btn fire" onclick="callService('132')" style="background:#ef4444;color:#fff;">Bomberos</button>
+      <button class="call-btn police" onclick="callService('133')" style="background:#053401;color:#fff;">Carabineros</button>
+      <button class="call-btn pdi" onclick="callService('134')" style="background:#030258;color:#fff;">PDI</button>
+      <button class="call-btn droga" onclick="callService('135')" style="background: #000;color: #fff;">Drogas</button>
+      <button class="call-btn socorro andino" onclick="callService('136')" style="background:#dbcf86;color:#111;">Soc. Andino</button>
+      <button class="call-btn salvamento maritimo" onclick="callService('137')" style="background: #030258;color: #fff;">Resc. Armada</button>
+      <button class="call-btn salvamento aereo" onclick="callService('138')" style="background: #2563eb;color: #fff;">Resc. Aereo</button>
+      <button class="call-btn fono niño" onclick="callService('147')" style="background: #087508;color: #e5e7eb;">Fono Niño</button>
+      <button class="call-btn fono familia" onclick="callService('149')" style="background: #ef4444;color: #cbd5e1;">Fono Flia.</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Sonido (solo al generar reporte) -->
+<audio id="ding" preload="auto">
+  <source src="AudioSirena.mp3" type="audio/mp3" />
+</audio>
+
+<script>
+    // Mostrar Login después del SPLASH
+    setTimeout(() => {
+        document.getElementById("splash").style.display = "none";
+        document.getElementById("login").style.display = "flex";
+    }, 6000);
+
+    // Detener Sonido del SPLASH
+    setTimeout(() => {
+        const a = document.getElementById("splashAudio");
+        if (a) { a.paused(); a.currentTime = 0;}
+    }, 5500);
+
+    // Validación del Login
+    function ValidarLogin() {
+        const u = document.getElementById("user").value.trim();
+        const p = document.getElementById("pass").value.trim();
+
+        // Cambia estas credenciales
+        const userOK ="CA6DHJ";
+        const passOK ="Sitrar_1";
+
+        if (u === userOK && p === passOK) {
+
+            // Reproducir Beep
+            const beep = document.getElementById("beep");
+            if (beep) {
+                beep.currentTime = 0;
+                beep.play().catch(err => console.warn("Bloqueo de audio", err));
+            }
+
+            // Ocultar Login
+            document.getElementById("login").style.display = "none";
+
+            // Mostrar formulario (el formulario ya está visible por defecto
+            // asi que solo desbloquemos scroll)
+            document.body.style.overflow = "auto";
+
+        } else {
+            alert("Usuario o Contraseña incorrectos");
+        }
+    }
+    </script>
+    <script>
+/* ===============================
+   Utilidades
+================================ */
+const $  = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+function safeTrim(s){ return (s||"").toString().trim(); }
+function capitalize(s){ return s ? s[0].toUpperCase()+s.slice(1) : s; }
+function toast(msg){
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.position='fixed'; t.style.bottom='18px'; t.style.right='18px';
+  t.style.background='rgba(34,211,238,.95)'; t.style.color='#001018';
+  t.style.padding='10px 14px'; t.style.borderRadius='12px'; t.style.fontWeight='700';
+  t.style.boxShadow='0 10px 20px rgba(0,0,0,.25)'; t.style.zIndex=9999;
+  document.body.appendChild(t); setTimeout(()=> t.remove(), 1800);
+}
+
+/* ===============================
+   Regiones/Comunas
+================================ */
+const regionesYComunas = {
+  "Arica y Parinacota":["Arica", "Camarones", "General Lagos", "Putre"],
+  "Tarapacá": ["Iquique", "Alto Hospicio", "Pozo Almonte", "Camiña", "Colchane", "Huara", "Pica"],
+  "Antofagasta": ["Antofagasta", "Mejillones", "Sierra Gorda", "Taltal", "Calama", "Tocopilla", "San Pedro de Atacama", "María elena", "Ollagüe"],
+  "Atacama": ["Copiapó", "Caldera", "Diego de Almagro", "Vallenar", "Chañaral", "Tierra Amarilla", "Alto del Carmen", "Freirina", "Huasco"],
+  "Coquimbo": ["La Serena", "Coquimbo", "Andacollo", "La Higuera", "Paihuano", "Canela", "Los Vilos", "Salamanca", "Ovalle", "Illapel", "Combarbalá", "Monte Patria", "Punitaqui", "Río Hurtado"],
+  "Valparaíso": ["Valparaíso", "Casa Blanca", "Concón", "Juan Fernández", "Puchuncaví", "Quintero", "Viña del Mar", "Isla de Pascua", "Los Andes", "Calle Larga", "Rinconada", "San Esteban", "La Ligua", "Cabildo", "Papudo", "Petorca", "Zapallar", "La Calera", "Hijuelas", "La Cruz", "Nogales", "Algarrobo", "Cartagena", "El Quisco", "El Tabo", "Santo Domingo", "San Felipe", "Catemu", "Llay-Llay", "Putaendo", "Santa María", "Quilpué", "Limache", "Olmue", "Villa Alemana", "San Antonio", "Quillota"],
+  "Metropolitana": ["Colina", "Lampa", "Til Til", "Pirque", "San José de Maipo", "Buin", "Calera de Tango", "Paine", "San Bernardo", "Alhue", "Curacaví", "María Pinto", "Melipilla", "San Pedro", "Cerrillos", "Cerro Navia", "Conchalí", "El Bosque", "Estación Central", "Huechuraba", "Independencia", "La Cisterna", "La Granja", "La Florida", "La Pintana", "La Reina", "Lo Barnechea", "Lo ESpejo", "Lo Prado", "Macul", "Santiago", "Puente Alto", "Maipú", "Ñuñoa", "Pedro Aguirre Cerda", "Peñalolen", "Providencia", "Pudahuel", "Quilicura", "Las Condes", "Quinta Normal", "Recoleta", "Renca", "San Miguel", "San Joaquín", "San Ramón", "Vitacura", "El Monte", "Isla de Maipo", "Padre Hurtado", "Peñaflor", "Talagante"],
+  "O'Higgins": ["Rancagua", "Codegua", "Coinco", "Coltauco", "Doñihue", "Graneros", "Las Cabras", "Machalí", "Malloa", "Mostazal", "Olivar", "Peumo", "Pichidegua", "Quinta de Tilcoco", "Rengo", "Requinoa", "San Vicente", "San Fernando", "Pichilemu", "La Estrella", "Litueche", "Marchigüe", "Navidad", "Paredones", "Chépica", "Chimbarongo", "Lolol", "Nancagua", "Palmilla", "Peralillo", "Placilla", "Pumanque", "Santa Cruz"],
+  "Maule": ["Talca", "Constitución", "Curepto", "Empedrado", "Maule", "Pelarco", "Pencahue", "Río Claro", "San Clemente", "San Rafael", "Cauquenes", "Chanco", "Pelluhue", "Curicó", "Hualañé", "Licantén", "Molina", "Rauco", "Romeral", "Sagrada Familia", "Teno", "Vichuquén", "Linares", "Colbún", "Longaví", "Parral", "Retiro", "San Javier", "Villa Alegre", "Yerbas Buenas"],
+  "Ñuble": ["Chillán", "Bulnes", "Cgillán Viejo", "El Carmen", "Pemuco", "Pinto", "Quillón", "San Ignacio", "Yungay", "Quirihue", "Cobquecura", "Coelemu", "Ninhue", "Portezuelo", "Ránquil", "Treguaco", "San Carlos", "Coihueco", "Ñiquén", "San Fabian", "San Nicolas"],
+  "Biobío":["Concepción","Coronel","Chiguayante","Florida","Hualqui","Lota","Penco","San Pedro de la Paz","Santa Juana","Talcahuano","Tomé","Hualpén","Lebu","Arauco","Cañete","Contulmo","Curanilahue","Los Álamos","Tirúa","Los Ángeles","Antuco","Cabrero","Laja","Mulchén","Nacimiento","Negrete","Quilaco","Quilleco","San Rosendo","Santa Bárbara","Tucapel","Yumbel","Alto Biobío"],
+  "La Araucanía":["Temuco","Carahue","Cunco","Curarrehue","Freire","Galvarino","Gorbea","Lautaro","Loncoche","Melipeuco","Nueva Imperial","Padre Las Casas","Perquenco","Pitrufquén","Pucón","Saavedra","Teodoro Schmidt","Toltén","Vilcún","Villarrica","Angol","Collipulli","Curacautín","Ercilla","Lonquimay","Los Sauces","Lumaco","Purén","Renaico","Traiguén","Victoria"],
+  "Los Ríos":["Valdivia","Corral","Lanco","Los Lagos","Máfil","Paillaco","Panguipulli","La Unión","Futrono","Lago Ranco","Río Bueno"],
+  "Los Lagos":["Puerto Montt","Calbuco","Cochamó","Fresia","Frutillar","Los Muermos","Llanquihue","Maullín","Puerto Varas","Osorno","Puerto Octay","Purranque","Puyehue","Río Negro","San Juan de la Costa","San Pablo","Castro","Ancud","Chonchi","Curaco de Vélez","Dalcahue","Puqueldón","Queilén","Quellón","Quemchi","Quinchao","Chaitén","Futaleufú","Hualaihué","Palena"],
+  "Aysén": ["Coyhaique", "Lago Verde", "Aysén", "Cisnes", "Guaitecas", "Cochrane", "Ohiggins", "Tortel", "Chile Chico", "Río Ibañez"],
+  "Magallanes": ["Punta Arenas", "Laguna Blanca", "Río Verde", "San Gregorio", "Cabo de Hornos", "Antártica", "Porvenir", "Primavera", "Timaukel", "Puerto Natales", "Torres del Paine"]
+};
+const regionSelect = $('#region');
+const comunaSelect = $('#comuna');
+Object.keys(regionesYComunas).forEach(r=>{
+  const o = document.createElement('option'); o.value=r; o.textContent=r; regionSelect.appendChild(o);
+});
+regionSelect.addEventListener('change', ()=>{
+  comunaSelect.innerHTML='';
+  const r=regionSelect.value;
+  if(!r){ comunaSelect.disabled=true; comunaSelect.innerHTML='<option value="">Selecciona una Región primero</option>'; return; }
+  regionesYComunas[r].forEach(c=>{
+    const o=document.createElement('option'); o.value=c; o.textContent=c; comunaSelect.appendChild(o);
+  });
+  comunaSelect.disabled=false;
+});
+
+/* ===============================
+   Mostrar campo "Otros"
+================================ */
+$('#incidentType').addEventListener('change', e=>{
+  const show = e.target.value.toLowerCase()==='otros';
+  $('#otrosCampo').style.display = show ? 'block' : 'none';
+});
+
+/* ===============================
+   Generador de texto
+================================ */
+function obtenerFechaHoraActual(){
+  const ahora = new Date();
+  const dd = String(ahora.getDate()).padStart(2,'0');
+  const mm = String(ahora.getMonth()+1).padStart(2,'0');
+  const yyyy = ahora.getFullYear();
+  const HH = String(ahora.getHours()).padStart(2,'0');
+  const MM = String(ahora.getMinutes()).padStart(2,'0');
+  const SS = String(ahora.getSeconds()).padStart(2,'0');
+  return `${dd}-${mm}-${yyyy}, ${HH}:${MM}:${SS}`;
+}
+
+function buildChecks(selector){
+  return $$(selector).filter(cb=>cb.checked).map(cb=>cb.value).join(' · ');
+}
+
+function generarReporte(){
+  // Forzar hora actual en cada reporte
+  $('#horaTxt').value = obtenerFechaHoraActual();
+
+  const tipoSel = $('#incidentType').value || 'Incidente';
+  const tipo = (tipoSel.toLowerCase()==='otros' ? (safeTrim($('#OtroTexto').value)||'Incidente') : tipoSel);
+  const ubic = safeTrim($('#ubicacion').value) || 'ubicación por confirmar';
+  const reg  = $('#region').value ? `, ${$('#region').value}` : '';
+  const com  = $('#comuna').value ? `, ${$('#comuna').value}` : '';
+  const hora = $('#horaTxt').value;
+  const estado = $('#estado').value;
+  const nivel  = $('#nivel').value;
+  const acuden = buildChecks('#acudeEmergencia input[type="checkbox"]');
+  const fuentes = buildChecks('#fuenteChecks input[type="checkbox"]');
+  const detalle = safeTrim($('#detalle').value);
+  const alerta  = $('#alerta').value;
+  const impacto = $('#impacto').value;
+  const hashtags = safeTrim($('#hashtags').value);
+  const etiquetas = safeTrim($('#etiquetas').value);
+
+  let partes = [];
+  partes.push(`🚨 ${capitalize(tipo)} en ${ubic}${com}${reg} — nivel ${nivel}.`);
+  partes.push(`Aviso de ${hora}. ${capitalize(estado)}.`);
+  if (detalle) partes.push(`${capitalize(detalle).replace(/\.?$/,".")}`);
+  if (acuden)  partes.push(`Acuden: ${acuden}.`);
+  if (fuentes) partes.push(`Fuente: ${fuentes}.`);
+  partes.push(`Alerta: ${alerta}. Impacto: ${impacto}.`);
+  if (hashtags) partes.push(hashtags);
+  if (etiquetas) partes.push(etiquetas);
+
+  const texto = partes.join(' ');
+  $('#preview').textContent = texto;
+
+  // Sonido SOLO al generar
+  const sonido = $('#ding');
+  try { sonido.currentTime = 0; sonido.play(); } catch(e){ /* ignorar */ }
+
+  return texto;
+}
+
+/* ===============================
+   Acciones
+================================ */
+$('#btnGenerar').addEventListener('click', ()=>{
+  const texto = generarReporte();
+  // Mapa por dirección
+  const direccion = $('#ubicacion').value.trim();
+  if (direccion) { mostrarMapaPorDireccion(direccion); }
+});
+
+$('#btnBorrar').addEventListener('click', ()=>{
+  if(!confirm('¿Deseas borrar el reporte actual y limpiar el formulario?')) return;
+  $('#form').reset();
+  $('#otrosCampo').style.display='none';
+  $('#preview').textContent = 'Escribe datos y pulsa “Generar Reporte”.';
+  // Limpia checks manualmente
+  $$('#acudeEmergencia input[type="checkbox"]').forEach(cb=>cb.checked=false);
+  $$('#fuenteChecks input[type="checkbox"]').forEach(cb=>cb.checked=false);
+  // Desactiva comuna
+  comunaSelect.innerHTML = '<option value="">Selecciona una Región primero</option>';
+  comunaSelect.disabled = true;
+  // Oculta mapa
+  $('#map').style.display = 'none';
+  toast('♻️ Reporte y campos borrados');
+});
+
+/* Miniatura del preview */
+$('#btnCaptura').addEventListener('click', ()=>{
+  const btn = $('#btnCaptura'); const preview = $('#preview');
+  btn.disabled = true; btn.textContent='Generando...';
+  html2canvas(preview, {backgroundColor:'#0f172a', scale:2}).then(canvas=>{
+    const link = document.createElement('a');
+    link.download = `reporte_${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    toast('Miniatura descargada');
+  }).catch(()=>toast('Error al generar la miniatura'))
+    .finally(()=>{ btn.disabled=false; btn.textContent='📸 Miniatura'; });
+});
+
+/* Social */
+(function(){
+  function abrir(url){
+    try{ window.open(url,'_blank','noopener,noreferrer'); }
+    catch(e){ alert('⚠️ El navegador bloqueó la ventana emergente.'); }
+  }
+  document.addEventListener('click', (e)=>{
+    const id = e.target.id;
+    if(id==='btnFacebook') abrir('https://www.facebook.com/RedCiudadanaEFC/');
+    if(id==='btnWhatsApp'){
+      const msg = encodeURIComponent('🚨 Reporte generado desde SITRAR Emergencias');
+      abrir('https://wa.me/?text='+msg);
+    }
+  });
+})();
+
+/* Llamadas */
+function callService(numero){ window.open(`tel:${numero}`); toast(`Llamando al ${numero}...`); }
+
+/* ===============================
+   Mapa (Leaflet + Nominatim)
+================================ */
+let map, marker;
+function initMap(lat=-35.6751, lng=-71.5429){
+  const mapEl = $('#map');
+  if(!map){ map = L.map('map').setView([lat,lng], 6);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap'}).addTo(map);
+  } else { map.setView([lat,lng], 6); }
+  if(marker) marker.remove();
+  marker = L.marker([lat,lng]).addTo(map);
+  mapEl.style.display='block';
+}
+async function mostrarMapaPorDireccion(direccion){
+  const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(direccion)}`;
+  try{
+    const res = await fetch(url); const data = await res.json();
+    if(data.length>0){
+      // Si no contiene "Chile", igual centramos a Chile por seguridad
+      if(!data[0].display_name || !data[0].display_name.includes('Chile')) return initMap();
+      const { lat, lon } = data[0]; initMap(parseFloat(lat), parseFloat(lon));
+    } else { toast('📍 No se encontró la dirección.'); initMap(); }
+  }catch(e){ console.error(e); toast('Error al cargar el mapa.'); initMap(); }
+}
+</script>
+<script>
+  /* ===================================
+  Conexión Opcional de RR.SS. Personales
+  ====================================== */
+  function conectarX(){
+    const confirmacion = confirm("¿Deseas conectar tu cuenta personal de X (Twitter)?");
+    if (confirmacion) {
+      localStorage.setItem("CuentaXConectada", "True");
+      toast("Cuenta de X conectada (modo personal)");
+    }
+  }
+
+  function conectarFB() {
+    const confirmacion = confirm("¿Deseas conectar tu cuenta personal de Facebook?");
+    if (confirmacion) {
+      localStorage.setItem("cuentaFBConectada", "True");
+      toast("Cuenta de Facebook conectada (modo personal)");
+    }
+  }
+  // Eventos de los botones
+  document.getElementById("btnConectarX").addEventListener("click", conectarX);
+  document.getElementById("btnConectarFB").addEventListener("click", conectarFB);
+
+  // Cambiar comportamiento de los botones principales si ell usuario conecta su cuenta
+  window.addEventListener("load", () => {
+    const conectadoX = localStorage.getItem("cuentaXConectada");
+    const conectadoFB = localStorage.getItem("cuentaFBConectada");
+
+    if (conectadoX === "true") {
+      const btnTwitter = document.getElementById("btnTwitter");
+      btnTwitter.textContent = "Publicar en mi cuenta X";
+      btnTwitter.addEventListener("click", () => {
+        toast("Publicando en tu cuenta personal de X...");
+        // Aquí Luego se añadirá La llamada al API oficial
+        window.open("https//twitter.com/intent/twwy?text=" + encodeURIComponent(document.getElementById("preview").textContent));
+      });
+     }
+
+     if (conectadoFB === "True") {
+      const btnFacebook = document.getElementById("btnFacebook");
+      btnFacebook.textContent = "Publicar en mi Facebook";
+      btnFacebook.addEventListener("click", () => {
+        toast("Publicando en tu cuenta personal de Facebook...");
+        window.open("https://www.facebook.com/sharer/sharer.php?u=https://redciudadanaefc.wixsite.com/redefc", "_blank");
+     })
+     }
+  });
+</script>
+<script>
+  // === Guardar reporte en base de datos al generar ===
+  document.getElementById('btnGenerar').addEventListener('click', () => {
+    // Obtener los valores del formulario
+    const tipo = document.getElementById('tipo').value;
+    const ubicacion = document.getElementById('ubicacion').value;
+    const region = document.getElementById('region').value;
+    const comuna = document.getElementById('comuna').value;
+    const seleccionados = Array.from(document.querySelectorAll('#acudeEmergencia input[type="checkbox"]:checked')).map(cb => cb.value).join(',');
+    const horaTxt = document.getElementById('horaTxt').value;
+    const estado = document.getElementById('estado').value;
+    const nivel = document.getElementById('nivel').value;
+    const fuente = Array.from(document.querySelectorAll('#fuente input[type="checkbox"]:checked')).map(cb => cb.value).join(', ');
+    const detalle = document.getElementById('detalle').value;
+    const alerta = document.getElementById('alerta').value;
+    const impacto = document.getElementById('impacto').value;
+    const hashtags = document.getElementById('hashtags').value;
+    const etiquetas = document.getElementById('etiquetas').value;
+
+    // Texto de salida
+    const salidaFinal = `${tipo} en ${ubicacion}, ${region} - ${detalle}. ${estado}.`;
+    updatePreview(salidaFinal);
+
+    // Guardar reporte en base de datos
+    fetch('guardar_reporte.php', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        tipo,
+        ubicacion,
+        region,
+        comuna,
+        acuden: seleccionados,
+        hora: horaTxt,
+        estado,
+        nivel,
+        fuente,
+        detalle,
+        alerta,
+        impacto,
+        hashtags,
+        etiquetas
+      })
+    })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.ok) {
+      console.log("Reporte guardado correctamente.");
+      alert("Reporte almacenado con éxito en la base de datos.");
+
+      // Sonido de confirmacion
+      const beep = document.getElementById('beep');
+      if (beep) {
+        beep.currentTime = 0;
+        beep.play().catch(err => console.warm("El sonido no se puede reproducir:", err));
+      }
+    
+    } else {
+      console.error("Error al guardar reporte", data.error);
+      alert("Hubo un error al guardar el reporte.");
+     }
+    })
+    .catch(err => {
+      console.error("Error en guardar_reporte.php", err);
+      alert("Error al conectar con la base de datos.");
+    });
+    </script>
+    <audio id="beep" preload="auto">
+    <source src="Beep.mp3" type="audio/mp3">
+    </audio>
+</script>
+</body>
+</html>
